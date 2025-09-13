@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitalNutrition - Premium Nutritional Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        /* <CHANGE> Updated color scheme based on Richlance product image */
+        --primary: #eab308; /* Golden yellow from product cap */
+        --secondary: #16a34a; /* Deep green from shirt and label */
+        --background: #ffffff;
+        --foreground: #374151;
+        --card: #fefce8; /* Light yellow tint */
+        --muted: #f9fafb;
+        --border: #e5e7eb;
+        --accent-red: #dc2626; /* Red accent from product label */
+      }
+
+      .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+      .font-body {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .hero-carousel {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .carousel-slide {
+        display: none;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      .carousel-slide.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 40px;
+        right: 40px;
+        background-color: #25d366;
+        color: #fff;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 2px 2px 3px #999;
+        z-index: 100;
+        animation: pulse 2s infinite;
+      }
+
+      .whatsapp-float:hover {
+        text-decoration: none;
+        color: #fff;
+        background-color: #1ebe57;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .testimonial-card {
+        /* <CHANGE> Updated gradient to use new color scheme */
+        background: linear-gradient(135deg, #fefce8 0%, #ffffff 100%);
+      }
+    </style>
+  </head>
+  <body class="font-body text-gray-700">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <!-- <CHANGE> Updated brand color to golden yellow -->
+            <h1 class="font-heading text-2xl font-bold text-yellow-500">
+              VitalNutrition
+            </h1>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <!-- <CHANGE> Updated hover colors to green -->
+              <a
+                href="#home"
+                class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium"
+                >Home</a
+              >
+              <a
+                href="#products"
+                class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium"
+                >Products</a
+              >
+              <a
+                href="#testimonials"
+                class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium"
+                >Reviews</a
+              >
+              <a
+                href="#contact"
+                class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium"
+                >Contact</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <!-- <CHANGE> Updated gradient background to use yellow tones -->
+    <section
+      id="home"
+      class="relative bg-gradient-to-br from-yellow-50 to-green-50 py-20"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="text-center lg:text-left">
+            <h1
+              class="font-heading text-4xl md:text-6xl font-bold text-gray-900 mb-6"
+            >
+              Transform Your Health with
+              <!-- <CHANGE> Updated accent color to green -->
+              <span class="text-green-600">Premium Nutrition</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+              Discover our scientifically-formulated supplements designed to
+              boost your energy, enhance performance, and support your wellness
+              journey.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <!-- <CHANGE> Updated button colors and added target="_blank" -->
+              <a
+                href="https://wa.me/2348163657363?text=Hi! I'm interested in your nutritional products. Can you help me choose the right supplements?"
+                target="_blank"
+                class="bg-green-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Chat with Expert
+              </a>
+              <a
+                href="#products"
+                class="border-2 border-green-600 text-green-600 px-8 py-4 rounded-lg font-semibold hover:bg-green-600 hover:text-white transition duration-300 text-center"
+              >
+                View Products
+              </a>
+            </div>
+          </div>
+
+          <!-- Product Carousel -->
+          <div class="hero-carousel relative">
+            <div class="carousel-slide active">
+              <div class="bg-white rounded-2xl p-8 shadow-xl">
+                <img
+                  src="./images/image1.jpg"
+                  alt="Premium Protein Powder"
+                  class="w-full h-64 object-cover rounded-lg mb-4"
+                />
+                <h3 class="font-heading text-2xl font-bold text-gray-900 mb-2">
+                  Premium Whey Protein
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  25g of high-quality protein per serving. Perfect for muscle
+                  building and recovery.
+                </p>
+                <div class="flex justify-between items-center">
+                  <!-- <CHANGE> Updated price color to yellow -->
+                  <span class="text-3xl font-bold text-yellow-500">$49.99</span>
+                  <a
+                    href="https://wa.me/2348163657363?text=I want to order Premium Whey Protein ($49.99)"
+                    target="_blank"
+                    class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+                  >
+                    Order Now
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="bg-white rounded-2xl p-8 shadow-xl">
+                <img
+                  src="./images/image1.jpg"
+                  alt="Daily Multivitamin"
+                  class="w-full h-64 object-cover rounded-lg mb-4"
+                />
+                <h3 class="font-heading text-2xl font-bold text-gray-900 mb-2">
+                  Daily Multivitamin
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Complete daily nutrition with 25 essential vitamins and
+                  minerals.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-3xl font-bold text-yellow-500">$29.99</span>
+                  <a
+                    href="https://wa.me/2348163657363?text=I want to order Daily Multivitamin ($29.99)"
+                    target="_blank"
+                    class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+                  >
+                    Order Now
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="bg-white rounded-2xl p-8 shadow-xl">
+                <img
+                  src="./images/image1.jpg"
+                  alt="Omega-3 Fish Oil"
+                  class="w-full h-64 object-cover rounded-lg mb-4"
+                />
+                <h3 class="font-heading text-2xl font-bold text-gray-900 mb-2">
+                  Omega-3 Fish Oil
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Support heart and brain health with premium fish oil capsules.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-3xl font-bold text-yellow-500">$39.99</span>
+                  <a
+                    href="https://wa.me/2348163657363?text=I want to order Omega-3 Fish Oil ($39.99)"
+                    target="_blank"
+                    class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+                  >
+                    Order Now
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carousel Dots -->
+            <div class="flex justify-center mt-6 space-x-2">
+              <!-- <CHANGE> Updated dot colors -->
+              <button
+                onclick="currentSlide(1)"
+                class="carousel-dot w-3 h-3 rounded-full bg-green-600"
+              ></button>
+              <button
+                onclick="currentSlide(2)"
+                class="carousel-dot w-3 h-3 rounded-full bg-gray-300"
+              ></button>
+              <button
+                onclick="currentSlide(3)"
+                class="carousel-dot w-3 h-3 rounded-full bg-gray-300"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-4xl font-bold text-gray-900 mb-4">
+            Our Premium Products
+          </h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Scientifically formulated supplements to support your health and
+            fitness goals
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Product 1 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Premium Whey Protein"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Premium Whey Protein
+              </h3>
+              <p class="text-gray-600 mb-4">
+                High-quality whey protein isolate for muscle building and
+                recovery. 25g protein per serving.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <!-- <CHANGE> Updated price colors throughout products section -->
+                <span class="text-2xl font-bold text-yellow-500">$49.99</span>
+                <span class="text-sm text-gray-500">2.2 lbs</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Premium Whey Protein ($49.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Daily Multivitamin"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Daily Multivitamin
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Complete daily nutrition with 25 essential vitamins and minerals
+                for optimal health.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-yellow-500">$29.99</span>
+                <span class="text-sm text-gray-500">60 capsules</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Daily Multivitamin ($29.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Omega-3 Fish Oil"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Omega-3 Fish Oil
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Premium fish oil capsules to support heart and brain health with
+                EPA and DHA.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-yellow-500">$39.99</span>
+                <span class="text-sm text-gray-500">120 softgels</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Omega-3 Fish Oil ($39.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Pre-Workout Boost"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Pre-Workout Boost
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Explosive energy and focus formula to maximize your workout
+                performance.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-yellow-500">$34.99</span>
+                <span class="text-sm text-gray-500">30 servings</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Pre-Workout Boost ($34.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Collagen Complex"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Collagen Complex
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Support skin, hair, nails, and joint health with hydrolyzed
+                collagen peptides.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-yellow-500">$44.99</span>
+                <span class="text-sm text-gray-500">1.5 lbs</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Collagen Complex ($44.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div
+            class="product-card bg-white rounded-2xl shadow-lg overflow-hidden"
+          >
+            <img
+              src="./images/image1.jpg"
+              alt="Probiotic Support"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-xl font-bold text-gray-900 mb-2">
+                Probiotic Support
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Advanced probiotic formula with 50 billion CFU for digestive and
+                immune health.
+              </p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-yellow-500">$32.99</span>
+                <span class="text-sm text-gray-500">60 capsules</span>
+              </div>
+              <a
+                href="https://wa.me/2348163657363?text=I want to order Probiotic Support ($32.99)"
+                target="_blank"
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 flex items-center justify-center"
+              >
+                <i class="fab fa-whatsapp mr-2"></i>
+                Order via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <!-- <CHANGE> Updated background gradient -->
+    <section
+      id="testimonials"
+      class="py-20 bg-gradient-to-br from-yellow-50 to-green-50"
+    >
+      <!-- ... existing code ... -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-4xl font-bold text-gray-900 mb-4">
+            What Our Customers Say
+          </h2>
+          <p class="text-xl text-gray-600">Real results from real people</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-4">
+              <img
+                src="/placeholder.svg?height=60&width=60"
+                alt="Sarah Johnson"
+                class="w-12 h-12 rounded-full mr-4"
+              />
+              <div>
+                <h4 class="font-semibold text-gray-900">Sarah Johnson</h4>
+                <p class="text-sm text-gray-600">Fitness Enthusiast</p>
+              </div>
+            </div>
+            <div class="flex mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-700 italic">
+              "The Premium Whey Protein has completely transformed my recovery
+              time. I feel stronger and more energized after every workout!"
+            </p>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-4">
+              <img
+                src="/placeholder.svg?height=60&width=60"
+                alt="Mike Chen"
+                class="w-12 h-12 rounded-full mr-4"
+              />
+              <div>
+                <h4 class="font-semibold text-gray-900">Mike Chen</h4>
+                <p class="text-sm text-gray-600">Personal Trainer</p>
+              </div>
+            </div>
+            <div class="flex mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-700 italic">
+              "I recommend VitalNutrition to all my clients. The quality is
+              exceptional and the results speak for themselves."
+            </p>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center mb-4">
+              <img
+                src="/placeholder.svg?height=60&width=60"
+                alt="Emma Davis"
+                class="w-12 h-12 rounded-full mr-4"
+              />
+              <div>
+                <h4 class="font-semibold text-gray-900">Emma Davis</h4>
+                <p class="text-sm text-gray-600">Health Conscious</p>
+              </div>
+            </div>
+            <div class="flex mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-700 italic">
+              "The Daily Multivitamin has given me so much more energy
+              throughout the day. I feel healthier and more vibrant!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div class="col-span-1 md:col-span-2">
+            <!-- <CHANGE> Updated footer brand color -->
+            <h3 class="font-heading text-2xl font-bold text-yellow-400 mb-4">
+              VitalNutrition
+            </h3>
+            <p class="text-gray-300 mb-6 leading-relaxed">
+              Your trusted partner in health and wellness. We provide premium
+              nutritional supplements to help you achieve your fitness and
+              health goals.
+            </p>
+            <div class="flex space-x-4">
+              <!-- <CHANGE> Added target="_blank" to all social links -->
+              <a
+                href="https://wa.me/2348163657363"
+                target="_blank"
+                class="bg-green-500 hover:bg-green-600 p-3 flex items-center justify-center rounded-full transition duration-300"
+              >
+                <span class="size-7 flex items-center justify-center">
+                  <i class="fab fa-whatsapp text-xl"></i>
+                </span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="bg-blue-600 hover:bg-blue-700 p-3 rounded-full transition duration-300"
+              >
+                <span class="size-7 flex items-center justify-center">
+                  <i class="fab fa-facebook-f text-xl"></i>
+                </span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="bg-pink-600 hover:bg-pink-700 p-3 rounded-full transition duration-300"
+              >
+                <span class="size-7 flex items-center justify-center">
+                  <i class="fab fa-instagram text-xl"></i>
+                </span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="bg-blue-400 hover:bg-blue-500 p-3 rounded-full transition duration-300"
+              >
+                <span class="size-7 flex items-center justify-center">
+                  <i class="fab fa-twitter text-xl"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <!-- <CHANGE> Updated hover colors for footer links -->
+              <li>
+                <a
+                  href="#home"
+                  class="text-gray-300 hover:text-yellow-400 transition"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#products"
+                  class="text-gray-300 hover:text-yellow-400 transition"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#testimonials"
+                  class="text-gray-300 hover:text-yellow-400 transition"
+                  >Reviews</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-300 hover:text-yellow-400 transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+            <div class="space-y-3">
+              <div class="flex items-center">
+                <!-- <CHANGE> Updated contact icon colors -->
+                <i class="fas fa-phone text-yellow-400 mr-3"></i>
+                <span class="text-gray-300">+234 816 365 7363</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-yellow-400 mr-3"></i>
+                <span class="text-gray-300">info@vitalnutrition.com</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-yellow-400 mr-3 mt-1"></i>
+                <span class="text-gray-300"
+                  >4 Ademola Alabi Street<br />Oregun Ikeja</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+          <p class="text-gray-400">
+            &copy; 2024 VitalNutrition. All rights reserved. | Designed with ❤️
+            for your health
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/2348163657363?text=Hi! I'm interested in your nutritional products. Can you help me?"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp" style="margin-top: 16px"></i>
+    </a>
+
+    <script>
+      // Carousel functionality
+      let currentSlideIndex = 0;
+      const slides = document.querySelectorAll(".carousel-slide");
+      const dots = document.querySelectorAll(".carousel-dot");
+
+      function showSlide(index) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        dots.forEach((dot) => {
+          // <CHANGE> Updated carousel dot colors
+          dot.classList.remove("bg-green-600");
+          dot.classList.add("bg-gray-300");
+        });
+
+        slides[index].classList.add("active");
+        dots[index].classList.remove("bg-gray-300");
+        dots[index].classList.add("bg-green-600");
+      }
+
+      function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        showSlide(currentSlideIndex);
+      }
+
+      function previousSlide() {
+        currentSlideIndex =
+          (currentSlideIndex - 1 + slides.length) % slides.length;
+        showSlide(currentSlideIndex);
+      }
+
+      function currentSlide(index) {
+        currentSlideIndex = index - 1;
+        showSlide(currentSlideIndex);
+      }
+
+      // Auto-advance carousel every 5 seconds
+      setInterval(nextSlide, 5000);
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
